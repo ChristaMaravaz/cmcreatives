@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff6b9d,#ff9acb);
+  font-family:Poppins,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  border-radius:30px;
+  padding:35px;
+  width:90%;
+  max-width:450px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+}
+
+.image-wrapper{
+  width:160px;
+  height:160px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.6);
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.image-wrapper img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.question{
+  font-size:1.4rem;
+  font-weight:600;
+  margin:25px 0;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:20px;
+  position:relative;
+}
+
+button{
+  padding:14px 35px;
+  border-radius:40px;
+  border:none;
+  font-size:1.1rem;
+  cursor:pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#yesBtn{
+  background:#fff;
+  color:#ff4d8d;
+  font-weight:600;
+}
+
+#noBtn{
+  background:rgba(255,255,255,0.3);
+  color:#fff;
+  position:relative;
+}
+
+.language-select{
+  margin-top:25px;
+}
+
+.language-select select{
+  padding:10px 20px;
+  border-radius:25px;
+  border:none;
+  font-size:0.95rem;
+  cursor:pointer;
+  background:rgba(255,255,255,0.9);
+  color:#e00e0e;
+  font-weight:600;
+}
+
+.big-heart{
+  font-size:5rem;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.2)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <div class="image-wrapper">
+    <!-- GIF embedded using Base64 so it works offline -->
+    <img id="girlImg" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXJ5dWtqbWd1dWIyNGp0ZnNnajN5aHV0Nm56cnBmcGhhcmtrZTdlZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UMon0fuimoAN9ueUNP/giphy.gif" alt="Valentine GIF">
+  </div>
+
+  <h1 id="title">My Love ❤️</h1>
+
+  <div class="question" id="question">
+    Will you be my Valentine?
+  </div>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="language-select">
+    <select id="languageDropdown" onchange="setLang(this.value)">
+      <option value="en">English</option>
+      <option value="sn">Shona</option>
+      <option value="nd">Ndebele</option>
+    </select>
+  </div>
+
+</div>
+
+<script>
+/* ---------- URL PARAMS ---------- */
+const params = new URLSearchParams(window.location.search);
+const herName = params.get("name") || "My Love";
+
+// FORCE ENGLISH LANDING
+let lang = "en";
+
+/* ---------- TEXT ---------- */
+const text = {
+  en:{
+    title:herName+" ❤️",
+    question:"Will you be my Valentine?",
+    yes:"Yes ❤️",
+    no:"No 🙈",
+    success:"Forever Yours 💖"
+  },
+  sn:{
+    title:herName+" ❤️",
+    question:"Ungava Valentine wangu here?",
+    yes:"Ehe ❤️",
+    no:"Kwete 🙈",
+    success:"Ndinokuda nekusingaperi 💖"
+  },
+  nd:{
+    title:herName+" ❤️",
+    question:"Ungaba yiValentine yami yini?",
+    yes:"Yebo ❤️",
+    no:"Hatshi 🙈",
+    success:"Ngiyakuthanda kakhulu 💖"
+  }
+};
+
+function applyLang(){
+  title.innerText = text[lang].title;
+  question.innerText = text[lang].question;
+  yesBtn.innerText = text[lang].yes;
+  noBtn.innerText = text[lang].no;
+  languageDropdown.value = lang;
+}
+applyLang();
+
+/* ---------- YES ---------- */
+yesBtn.onclick = () => {
+  card.innerHTML = `
+    <div class="big-heart">❤️</div>
+    <h1>${text[lang].success}</h1>
+  `;
+  heartBurst();
+};
+
+/* ---------- NO RUN AWAY (mobile-friendly) ---------- */
+function moveNo() {
+  const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+  const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+
+  const x = Math.random() * (vw - btnWidth) - (vw/2 - btnWidth/2);
+  const y = Math.random() * (vh - btnHeight) - (vh/2 - btnHeight/2);
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Desktop & Mobile triggers
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("pointerenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+/* ---------- LANGUAGE ---------- */
+function setLang(l){
+  lang = l;
+  applyLang();
+}
+
+/* ---------- HEARTS ---------- */
+function heartBurst(){
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.innerText="❤️";
+    h.style.position="fixed";
+    h.style.left="50%";
+    h.style.top="50%";
+    document.body.appendChild(h);
+
+    anime({
+      targets:h,
+      translateX:(Math.random()-0.5)*400,
+      translateY:(Math.random()-0.5)*400,
+      opacity:[1,0],
+      scale:[0.5,1.2],
+      duration:1500,
+      easing:"easeOutQuad",
+      complete:()=>h.remove()
+    });
+  }
+}
+</script>
+
+</body>
+</html>
